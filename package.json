@@ -1,0 +1,12 @@
+{
+  "name": "Aura-B",
+  "version": "1.0.0",
+  "description": "A full-stack virtual shop",
+  "author": "Jerast",
+  "license": "ISC",
+  "workspaces": [
+    "client",
+    "server",
+    "admin"
+  ]
+}
