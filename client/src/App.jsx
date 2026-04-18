@@ -20,10 +20,12 @@ export const App = () => {
       <>
          {
             pathname !== '/login' &&
-               <header className="Header">
+               <>
                   <NotifyBar />
-                  <Navbar />
-               </header>
+                  <header className="Header">
+                     <Navbar />
+                  </header>
+               </>
          }
          <main className={`Main${ (pathname !== '/') ? ' Main--content' : ''}`}>
             <Breadcrubs path={ pathname } />

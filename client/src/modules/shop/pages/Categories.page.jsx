@@ -34,7 +34,7 @@ export const CategoriesPage = () => {
 						>
 							<img 
 								className="Category__image fluid"
-								src={ resize( category.image, 350 ) } 
+								src={ resize( category.image, 350, 'categories' ) } 
 								alt={ category.name } 
 							/>
 							<span className="Category__caption">{ category.name }</span>

@@ -24,7 +24,7 @@ export const ShoppingCartItem = ({ id }) => {
 	return (
 		<div className="ShoppingCartItem fluid">
 			<Link className="ShoppingCartItem__image" onClick={ handleBackToProduct } to={`/products/${ product.id }`} >
-				<img src={ resize( product.image, 100 ) } alt="image" />
+				<img src={ resize( product.image, 100, 'products' ) } alt="image" />
 			</Link>
 			<Link className="ShoppingCartItem__name fluid" onClick={ handleBackToProduct } to={`/products/${ product.id }`} >
 				{ product.name }

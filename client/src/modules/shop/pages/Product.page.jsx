@@ -45,7 +45,7 @@ export const ProductPage = () => {
 	return (
 		<>
 			<section className="ProductSection">
-				<img className="ProductSection__image" src={ resize( activeProduct.image, 500 ) } alt="" />
+				<img className="ProductSection__image" src={ resize( activeProduct.image, 500, 'products' ) } alt="" />
 				<div className="ProductSection__content">
 					<div className="ProductSection__data">
 						<h1 className="ProductSection__name">{ activeProduct.name }</h1>

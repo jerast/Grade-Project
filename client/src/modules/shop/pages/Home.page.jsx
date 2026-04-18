@@ -35,7 +35,7 @@ export const HomePage = () => {
 			<figure className="Banner">
 				<img 
 					className="Banner__image" 
-					src="https://res.cloudinary.com/dlgvigwlh/image/upload/v1684384491/Aura-B/Posts/banner-1_sgryom.jpg"
+					src="https://res.cloudinary.com/jerastcloud/image/upload/Aura-B/Posts/hszzuaie5bf8lekxmzdl.avif"
 				/>
 				<figcaption className="Banner__caption">
 					<h1>Level up your beauty with our products collection</h1>
@@ -55,7 +55,7 @@ export const HomePage = () => {
 							>
 								<img 
 									className="Category__image fluid"
-									src={ resize( category.image, 350 ) } 
+									src={ resize( category.image, 350, 'categories' ) } 
 									alt={ category.name } 
 								/>
 								<span className="Category__caption">{ category.name }</span>

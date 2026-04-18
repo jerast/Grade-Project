@@ -10,7 +10,7 @@ export const ProductCard = ({ product }) => {
 	return (
 		<div className="ProductCard ProductCart--primary" key={ product.id }>
 			<Link to={`/products/${ product.id }`}>
-				<img className="ProductCard__image" src={ resize( product.image, 350 ) } alt="" />
+				<img className="ProductCard__image" src={ resize( product.image, 350, 'products' ) } alt="" />
 			</Link>
 			<div className="ProductCard__info">
 				<Link className="ProductCard__name" to={`/products/${ product.id }`}>
@@ -21,10 +21,10 @@ export const ProductCard = ({ product }) => {
 					<span>{ currencyFormatter(product.prices.retail) }</span>
 				</p>
 			</div>
-			<button  className="ProductCard__button" onClick={ onAddToShoppingCart }>
+			{/* <button  className="ProductCard__button" onClick={ onAddToShoppingCart }>
 				<MdOutlineAddShoppingCart />
 				<span className="fluid">Add to Cart</span>
-			</button>
+			</button> */}
 		</div>
 	);
 };

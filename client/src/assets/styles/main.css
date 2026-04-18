@@ -7,7 +7,7 @@
 	/* Principal Components */
 
 	.Header {
-		@apply bg-white;
+		@apply bg-white my-6 py-2.5 2xl:my-10 2xl:py-5 sticky z-10 top-0;
 	}
 
 	.NotifyBar {
@@ -21,7 +21,7 @@
 	}
 
 	.Navbar {
-		@apply h-24 sm:h-28 2xl:h-32 mx-12 md:mx-16 lg:mx-32 2xl:mx-60 flex items-center gap-8 xl:gap-20;
+		@apply h-12 mx-12 md:mx-16 lg:mx-32 2xl:mx-60 flex items-center gap-8 xl:gap-20;
 	}
 	.Navbar__sidebar-button {
 		@apply xl:hidden text-2xl text-gray-500 hover:text-gray-800;
@@ -160,7 +160,7 @@
 	}
 
 	.Sidebar {
-		@apply fixed w-full h-screen top-0 z-10;
+		@apply fixed w-full h-screen top-0 z-30;
 	}
 	.Sidebar__backdrop {
 		@apply absolute -z-10 bg-black bg-opacity-40 w-full h-full;
@@ -191,7 +191,7 @@
 	}
 
 	.ShoppingCart {
-		@apply fixed w-full h-screen top-0 z-10;
+		@apply fixed w-full h-screen top-0 z-30;
 	}
 	.ShoppingCart__backdrop {
 		@apply absolute -z-10 bg-black bg-opacity-40 w-full h-full;
@@ -418,7 +418,7 @@
 		@apply flex flex-col h-auto gap-3;
 	}
 	.ProductCard__image {
-		@apply w-full aspect-square rounded-xl object-cover object-center bg-gray-200 bg-opacity-70 shadow-md
+		@apply w-full aspect-square rounded-xl object-cover object-center bg-gray-200 bg-opacity-70 /* shadow-md */
 	}
 	.ProductCard__info {
 		@apply flex-grow;
