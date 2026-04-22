@@ -4,49 +4,49 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Fashion Admin Purple Theme */
-  --background: #FAFAFA;
-  --foreground: #1C1917;
+  /* AURA Admin — Minimal Purple */
+  --background: #F8F8FB;
+  --foreground: #18181B;
   --card: #FFFFFF;
-  --card-foreground: #1C1917;
+  --card-foreground: #18181B;
   --popover: #FFFFFF;
-  --popover-foreground: #1C1917;
-  --primary: #7C3AED;
+  --popover-foreground: #18181B;
+  --primary: #6D28D9;
   --primary-foreground: #FFFFFF;
-  --secondary: #EDE9FE;
-  --secondary-foreground: #6B21A8;
-  --muted: #F5F3FF;
-  --muted-foreground: #78716C;
-  --accent: #A78BFA;
-  --accent-foreground: #6B21A8;
-  --destructive: #EF4444;
+  --secondary: #F0EEFF;
+  --secondary-foreground: #5B21B6;
+  --muted: #F4F4F8;
+  --muted-foreground: #8B8B9A;
+  --accent: #EDE9FE;
+  --accent-foreground: #5B21B6;
+  --destructive: #E53E3E;
   --destructive-foreground: #FFFFFF;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #7C3AED;
-  --chart-1: #7C3AED;
-  --chart-2: #A78BFA;
-  --chart-3: #C4B5FD;
-  --chart-4: #DDD6FE;
+  --border: #EBEBF0;
+  --input: #EBEBF0;
+  --ring: #6D28D9;
+  --chart-1: #6D28D9;
+  --chart-2: #8B5CF6;
+  --chart-3: #A78BFA;
+  --chart-4: #C4B5FD;
   --chart-5: #EDE9FE;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: #FFFFFF;
-  --sidebar-foreground: #1C1917;
-  --sidebar-primary: #7C3AED;
+  --sidebar-foreground: #18181B;
+  --sidebar-primary: #6D28D9;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EDE9FE;
-  --sidebar-accent-foreground: #6B21A8;
-  --sidebar-border: #E5E7EB;
-  --sidebar-ring: #7C3AED;
-  
-  /* Status Colors */
-  --status-delivered: #D1FAE5;
+  --sidebar-accent: #F0EEFF;
+  --sidebar-accent-foreground: #5B21B6;
+  --sidebar-border: #EBEBF0;
+  --sidebar-ring: #6D28D9;
+
+  /* Status Colors — softer tones */
+  --status-delivered: #ECFDF5;
   --status-delivered-text: #065F46;
-  --status-shipped: #DBEAFE;
-  --status-shipped-text: #1E40AF;
-  --status-processing: #FEF3C7;
-  --status-processing-text: #92400E;
-  --status-cancelled: #FEE2E2;
+  --status-shipped: #EFF6FF;
+  --status-shipped-text: #1D4ED8;
+  --status-processing: #FFFBEB;
+  --status-processing-text: #B45309;
+  --status-cancelled: #FEF2F2;
   --status-cancelled-text: #991B1B;
 }
 
@@ -133,5 +133,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.01em;
   }
 }

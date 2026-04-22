@@ -21,10 +21,10 @@ const statusConfig = {
 
 export function RecentOrders() {
   return (
-    <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <h3 className="font-serif text-lg font-semibold text-foreground">Pedidos Recientes</h3>
+          <h3 className="text-sm font-semibold text-foreground">Pedidos Recientes</h3>
           <p className="mt-1 text-sm text-muted-foreground">Ultimas transacciones</p>
         </div>
         <Link href="/orders" className="text-sm font-medium text-primary underline-offset-4 hover:underline">

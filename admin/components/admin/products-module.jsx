@@ -84,7 +84,7 @@ function ProductDrawer({ open, onClose, onSave, editingProduct }) {
       <div className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed right-0 top-0 z-50 h-full w-full max-w-[480px] overflow-y-auto border-l border-border bg-card shadow-xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card px-6 py-4">
-          <h2 className="font-serif text-xl font-semibold text-foreground">
+          <h2 className="text-base font-semibold text-foreground">
             {currentProduct ? "Editar producto" : "Anadir Producto"}
           </h2>
           <button type="button" onClick={onClose} className="rounded-lg p-2 transition-colors hover:bg-muted">
@@ -367,7 +367,7 @@ export function ProductsModule() {
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">Productos</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Productos</h1>
           <p className="mt-1 text-muted-foreground">Gestiona el catalogo de tu tienda</p>
         </div>
         <button
@@ -437,12 +437,12 @@ export function ProductsModule() {
           <div
             key={product.id}
             className={cn(
-              "group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
+              "group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/20 hover:shadow-sm",
               viewMode === "list" && "flex flex-col sm:flex-row"
             )}
           >
             <div className={cn("relative bg-muted", viewMode === "grid" ? "aspect-square" : "sm:w-56 sm:shrink-0")}>
-              <div className="absolute inset-0 flex items-center justify-center text-4xl font-serif text-primary/20">
+              <div className="absolute inset-0 flex items-center justify-center text-4xl font-light text-primary/15">
                 {product.name.charAt(0)}
               </div>
               {product.discount && (
@@ -493,7 +493,7 @@ export function ProductsModule() {
       </div>
 
       {filteredProducts.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
+        <div className="rounded-xl border border-dashed border-border bg-card px-6 py-12 text-center text-sm text-muted-foreground">
           No hay productos que coincidan con la busqueda actual.
         </div>
       )}

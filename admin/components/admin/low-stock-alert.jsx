@@ -12,14 +12,14 @@ const lowStockProducts = [
 
 export function LowStockAlert() {
   return (
-    <div className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+    <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-[--status-processing]">
             <AlertTriangle className="w-4 h-4 text-[--status-processing-text]" />
           </div>
           <div>
-            <h3 className="font-serif text-lg font-semibold text-foreground">Alerta de Stock Bajo</h3>
+            <h3 className="text-sm font-semibold text-foreground">Alerta de Stock Bajo</h3>
             <p className="text-sm text-muted-foreground mt-0.5">{lowStockProducts.length} productos necesitan reposición</p>
           </div>
         </div>

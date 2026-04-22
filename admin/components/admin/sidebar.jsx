@@ -1,10 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
-  LayoutDashboard,
   Grid3X3,
   ShoppingBag,
   Users,
@@ -16,19 +15,21 @@ import {
   ChevronDown,
 } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
+import { AuraLogo } from "./aura-logo"
+import { useAuth } from "@/hooks/use-auth"
 
-// Dashboard oculto - NO eliminar
-// { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
 const menuItems = [
   { name: "Productos", href: "/", icon: Grid3X3 },
   { name: "Pedidos", href: "/orders", icon: ShoppingBag },
   { name: "Clientes", href: "/customers", icon: Users },
   { name: "Descuentos", href: "/discounts", icon: Tag },
-  { name: "Configuración", href: "/settings", icon: SlidersHorizontal },
+  { name: "Configuracion", href: "/settings", icon: SlidersHorizontal },
 ]
 
 export function Sidebar() {
+  const router = useRouter()
   const pathname = usePathname()
+  const { user, logout } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const userMenuRef = useRef(null)
@@ -39,74 +40,78 @@ export function Sidebar() {
         setUserMenuOpen(false)
       }
     }
+
     document.addEventListener("mousedown", handleClickOutside)
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
+  function handleLogout() {
+    logout()
+    setUserMenuOpen(false)
+    setMobileOpen(false)
+    router.replace("/login")
+  }
+
   return (
     <>
-      {/* Mobile menu button */}
       <button
         onClick={() => setMobileOpen(true)}
-        className="fixed top-4 left-4 z-50 lg:hidden p-2 rounded-lg bg-card border border-border shadow-sm"
-        aria-label="Abrir menú"
+        className="fixed top-4 left-4 z-50 rounded-md border border-border bg-card p-2 lg:hidden"
+        aria-label="Abrir menu"
       >
-        <Menu className="w-5 h-5 text-foreground" />
+        <Menu className="h-4 w-4 text-foreground" />
       </button>
 
-      {/* Mobile overlay */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 bg-foreground/20 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 z-40 bg-foreground/10 backdrop-blur-sm lg:hidden"
           onClick={() => setMobileOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
       <aside
         className={cn(
-          "fixed top-0 left-0 z-50 h-screen w-60 bg-sidebar border-r border-sidebar-border flex flex-col transition-transform duration-300 ease-out",
+          "fixed top-0 left-0 z-50 flex h-screen w-56 flex-col border-r border-sidebar-border bg-sidebar transition-transform duration-300 ease-out",
           "lg:translate-x-0",
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         )}
       >
-        {/* Mobile close button */}
         <button
           onClick={() => setMobileOpen(false)}
-          className="absolute top-4 right-4 lg:hidden p-1 rounded-md hover:bg-muted"
-          aria-label="Cerrar menú"
+          className="absolute top-4 right-4 rounded-md p-1 hover:bg-muted lg:hidden"
+          aria-label="Cerrar menu"
         >
-          <X className="w-5 h-5 text-muted-foreground" />
+          <X className="h-4 w-4 text-muted-foreground" />
         </button>
 
-        {/* Logo */}
-        <div className="px-6 py-8">
-          <h1 className="font-serif text-2xl font-bold tracking-tight text-primary">
-            LUXE
-          </h1>
-          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <div className="border-b border-border px-5 py-6">
+          <AuraLogo className="h-auto w-28 text-primary" />
+          <span className="mt-2 block text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
             Admin
           </span>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 px-3">
-          <ul className="space-y-1">
+        <nav className="flex-1 px-3 py-4">
+          <ul className="space-y-0.5">
             {menuItems.map((item) => {
               const isActive = pathname === item.href
+
               return (
                 <li key={item.name}>
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-200",
+                      "flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm transition-all duration-150",
                       isActive
-                        ? "bg-secondary text-secondary-foreground border-l-2 border-primary ml-0"
+                        ? "bg-accent font-medium text-primary"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     )}
                   >
-                    <item.icon className={cn("w-5 h-5", isActive && "text-primary")} strokeWidth={1.5} />
+                    <item.icon
+                      className={cn("h-4 w-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground")}
+                      strokeWidth={1.5}
+                    />
                     {item.name}
                   </Link>
                 </li>
@@ -115,37 +120,34 @@ export function Sidebar() {
           </ul>
         </nav>
 
-        {/* Footer */}
-        <div className="p-4 border-t border-sidebar-border relative" ref={userMenuRef}>
-          <button 
-            onClick={() => setUserMenuOpen(!userMenuOpen)}
-            className="w-full flex items-center gap-3 px-2 py-1 rounded-lg hover:bg-muted transition-colors"
+        <div className="relative border-t border-sidebar-border p-3" ref={userMenuRef}>
+          <button
+            onClick={() => setUserMenuOpen((current) => !current)}
+            className="flex w-full items-center gap-2.5 rounded-md px-2 py-2 transition-colors hover:bg-muted"
           >
-            <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-sm font-medium">
-              MG
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-primary/10 text-[11px] font-semibold text-primary">
+              {user?.initials || "AD"}
             </div>
-            <div className="flex-1 min-w-0 text-left">
-              <p className="text-sm font-medium text-foreground truncate">María García</p>
-              <p className="text-xs text-muted-foreground truncate">Admin</p>
+            <div className="min-w-0 flex-1 text-left">
+              <p className="truncate text-xs font-medium text-foreground">{user?.name || "Administrador"}</p>
+              <p className="truncate text-[10px] text-muted-foreground">{user?.email || "admin@gmail.com"}</p>
             </div>
-            <ChevronDown className={cn(
-              "w-4 h-4 text-muted-foreground transition-transform",
-              userMenuOpen && "rotate-180"
-            )} />
+            <ChevronDown
+              className={cn(
+                "h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform",
+                userMenuOpen && "rotate-180"
+              )}
+            />
           </button>
 
-          {/* User Dropdown Menu */}
           {userMenuOpen && (
-            <div className="absolute bottom-full left-4 right-4 mb-2 bg-card rounded-lg border border-border shadow-lg overflow-hidden">
-              <button 
-                onClick={() => {
-                  setUserMenuOpen(false)
-                  // Aquí iría la lógica de cerrar sesión
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-foreground hover:bg-muted transition-colors"
+            <div className="absolute bottom-full left-3 right-3 mb-1 overflow-hidden rounded-md border border-border bg-card shadow-lg">
+              <button
+                onClick={handleLogout}
+                className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm text-foreground transition-colors hover:bg-muted"
               >
-                <LogOut className="w-4 h-4 text-muted-foreground" />
-                Cerrar sesión
+                <LogOut className="h-4 w-4 text-muted-foreground" />
+                Cerrar sesion
               </button>
             </div>
           )}

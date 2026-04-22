@@ -30,7 +30,7 @@ function CustomerDetail({ customer, onClose }) {
       />
       <div className="fixed top-0 right-0 h-full w-full max-w-[400px] bg-card border-l border-border shadow-xl z-50 overflow-y-auto animate-in slide-in-from-right duration-300">
         <div className="sticky top-0 bg-card border-b border-border px-6 py-4 flex items-center justify-between z-10">
-          <h2 className="font-serif text-lg font-semibold text-foreground">Perfil del Cliente</h2>
+          <h2 className="text-sm font-semibold text-foreground">Perfil del Cliente</h2>
           <button 
             onClick={onClose}
             className="p-2 rounded-lg hover:bg-muted transition-colors"
@@ -45,7 +45,7 @@ function CustomerDetail({ customer, onClose }) {
             <div className="w-20 h-20 rounded-full bg-secondary flex items-center justify-center text-primary text-2xl font-semibold mx-auto mb-4">
               {customer.avatar}
             </div>
-            <h3 className="font-serif text-xl font-semibold text-foreground">{customer.name}</h3>
+            <h3 className="text-base font-semibold text-foreground">{customer.name}</h3>
             <div className="flex items-center justify-center gap-2 mt-2">
               <span className={cn(
                 "w-2 h-2 rounded-full",
@@ -137,7 +137,7 @@ export function CustomersModule() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">Clientes</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Clientes</h1>
           <p className="text-muted-foreground mt-1">Gestiona tu base de clientes</p>
         </div>
         {/* Botón Exportar oculto - no eliminar */}
@@ -152,13 +152,13 @@ export function CustomersModule() {
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-card rounded-2xl p-5 border border-border">
+          <div key={stat.label} className="bg-card rounded-xl p-5 border border-border">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-secondary">
                 <stat.icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
               </div>
               <div>
-                <p className="text-2xl font-semibold text-foreground">{stat.value}</p>
+                <p className="text-xl font-semibold text-foreground">{stat.value}</p>
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
               </div>
             </div>
@@ -177,7 +177,7 @@ export function CustomersModule() {
       </div>
 
       {/* Table */}
-      <div className="bg-card rounded-2xl border border-border overflow-hidden">
+      <div className="bg-card rounded-xl border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[800px]">
             <thead>

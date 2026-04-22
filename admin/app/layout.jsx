@@ -1,6 +1,7 @@
 import { Playfair_Display, DM_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { Toaster } from 'sonner'
+import { AuthProvider } from '@/components/auth/auth-provider'
 import './globals.css'
 
 const playfair = Playfair_Display({ 
@@ -42,7 +43,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body className={`${playfair.variable} ${dmSans.variable} font-sans antialiased`}>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <Toaster richColors position="top-right" />
         <Analytics />
       </body>

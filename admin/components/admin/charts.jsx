@@ -37,9 +37,9 @@ const categoryData = [
 
 export function SalesChart() {
   return (
-    <div className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+    <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
       <div className="mb-6">
-        <h3 className="font-serif text-lg font-semibold text-foreground">Ventas en el Tiempo</h3>
+        <h3 className="text-sm font-semibold text-foreground">Ventas en el Tiempo</h3>
         <p className="text-sm text-muted-foreground mt-1">Rendimiento mensual de ventas</p>
       </div>
       <div className="h-72">
@@ -90,9 +90,9 @@ export function SalesChart() {
 
 export function CategoryChart() {
   return (
-    <div className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+    <div className="bg-card rounded-xl p-6 border border-border shadow-sm">
       <div className="mb-6">
-        <h3 className="font-serif text-lg font-semibold text-foreground">Categorías Más Vendidas</h3>
+        <h3 className="text-sm font-semibold text-foreground">Categorías Más Vendidas</h3>
         <p className="text-sm text-muted-foreground mt-1">Top 5 categorías por ingresos</p>
       </div>
       <div className="h-72">

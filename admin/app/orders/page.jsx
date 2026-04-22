@@ -39,7 +39,7 @@ function OrderDetail({ order, onClose, onUpdateStatus }) {
       <div className="fixed right-0 top-0 z-50 flex h-full w-full max-w-[420px] flex-col border-l border-border bg-card shadow-xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div>
-            <h2 className="font-serif text-xl font-semibold text-foreground">{order.id}</h2>
+            <h2 className="text-base font-semibold text-foreground">{order.id}</h2>
             <p className="mt-1 text-sm text-muted-foreground">Detalle y gestion del pedido</p>
           </div>
           <button
@@ -53,24 +53,24 @@ function OrderDetail({ order, onClose, onUpdateStatus }) {
         </div>
 
         <div className="flex-1 space-y-6 overflow-y-auto p-6">
-          <div className="rounded-2xl border border-border bg-muted/30 p-5">
+          <div className="rounded-xl border border-border bg-muted/30 p-5">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Cliente</p>
             <h3 className="mt-2 text-lg font-semibold text-foreground">{order.customer}</h3>
             <p className="text-sm text-muted-foreground">{order.email}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Fecha</p>
               <p className="mt-2 font-medium text-foreground">{order.date}</p>
             </div>
-            <div className="rounded-2xl border border-border p-4">
+            <div className="rounded-xl border border-border p-4">
               <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Importe</p>
               <p className="mt-2 font-medium text-foreground">{order.amount}</p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border p-5">
+          <div className="rounded-xl border border-border p-5">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Estado actual</p>
@@ -170,17 +170,17 @@ export default function OrdersPage() {
   return (
     <AdminLayout>
       <div className="pt-12 lg:pt-0">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="font-serif text-3xl font-semibold text-foreground">Pedidos</h1>
+            <h1 className="text-xl font-semibold tracking-tight text-foreground">Pedidos</h1>
             <p className="mt-1 text-muted-foreground">Gestiona todos los pedidos de tu tienda</p>
           </div>
         </div>
 
-        <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {stats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-border bg-card p-4">
-              <p className="text-2xl font-semibold text-foreground">{stat.value}</p>
+            <div key={stat.label} className="rounded-xl border border-border bg-card p-4">
+              <p className="text-xl font-semibold text-foreground">{stat.value}</p>
               <p className="text-sm text-muted-foreground">{stat.label}</p>
             </div>
           ))}
@@ -231,7 +231,7 @@ export default function OrdersPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[900px]">
               <thead>

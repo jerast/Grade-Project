@@ -7,28 +7,30 @@ function KPICard({ title, value, change, changeLabel, icon: Icon, details, progr
   const isPositive = change >= 0
 
   return (
-    <div className="bg-card rounded-2xl p-6 border border-border shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+    <div className="bg-card rounded-xl p-5 border border-border hover:border-primary/20 transition-all duration-200">
       <div className="flex items-start justify-between mb-4">
-        <div className="p-2.5 rounded-xl bg-secondary">
-          <Icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
+        <div className="p-2 rounded-lg bg-accent">
+          <Icon className="w-4 h-4 text-primary" strokeWidth={1.5} />
         </div>
         <div className={cn(
-          "flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full",
-          isPositive ? "bg-[--status-delivered] text-[--status-delivered-text]" : "bg-[--status-cancelled] text-[--status-cancelled-text]"
+          "flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full",
+          isPositive
+            ? "bg-[--status-delivered] text-[--status-delivered-text]"
+            : "bg-[--status-cancelled] text-[--status-cancelled-text]"
         )}>
           {isPositive ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
           {isPositive ? "+" : ""}{change}%
         </div>
       </div>
-      
-      <p className="text-sm text-muted-foreground mb-1">{title}</p>
-      <p className="text-2xl font-semibold text-foreground tracking-tight">{value}</p>
-      
+
+      <p className="text-xs text-muted-foreground mb-1">{title}</p>
+      <p className="text-xl font-semibold text-foreground tracking-tight">{value}</p>
+
       {details && (
-        <div className="mt-4 pt-4 border-t border-border">
-          <div className="flex flex-wrap gap-x-4 gap-y-1">
+        <div className="mt-3 pt-3 border-t border-border">
+          <div className="flex flex-wrap gap-x-3 gap-y-1">
             {details.map((detail) => (
-              <div key={detail.label} className="flex items-center gap-1.5 text-xs">
+              <div key={detail.label} className="flex items-center gap-1 text-[11px]">
                 <span className="text-muted-foreground">{detail.label}:</span>
                 <span className="font-medium text-foreground">{detail.value}</span>
               </div>
@@ -38,13 +40,13 @@ function KPICard({ title, value, change, changeLabel, icon: Icon, details, progr
       )}
 
       {progress !== undefined && (
-        <div className="mt-4 pt-4 border-t border-border">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs text-muted-foreground">Progreso</span>
-            <span className="text-xs font-medium text-foreground">{progress}%</span>
+        <div className="mt-3 pt-3 border-t border-border">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="text-[11px] text-muted-foreground">Progreso</span>
+            <span className="text-[11px] font-medium text-foreground">{progress}%</span>
           </div>
-          <div className="w-full h-2 bg-secondary rounded-full overflow-hidden">
-            <div 
+          <div className="w-full h-1.5 bg-muted rounded-full overflow-hidden">
+            <div
               className="h-full bg-primary rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
@@ -52,7 +54,7 @@ function KPICard({ title, value, change, changeLabel, icon: Icon, details, progr
         </div>
       )}
 
-      <p className="mt-3 text-xs text-muted-foreground">{changeLabel}</p>
+      <p className="mt-2 text-[11px] text-muted-foreground">{changeLabel}</p>
     </div>
   )
 }
@@ -99,7 +101,7 @@ export function KPICards() {
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {kpis.map((kpi) => (
         <KPICard key={kpi.title} {...kpi} />
       ))}

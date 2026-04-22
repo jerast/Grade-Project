@@ -58,15 +58,15 @@ export default function SettingsPage() {
     <AdminLayout>
       <div className="pt-12 lg:pt-0 max-w-4xl">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="font-serif text-3xl font-semibold text-foreground">Configuración</h1>
+        <div className="mb-6">
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Configuración</h1>
           <p className="text-muted-foreground mt-1">Gestiona las preferencias de tu tienda</p>
         </div>
 
         {/* Settings Sections */}
         <div className="space-y-6">
           {settingsSections.map((section) => (
-            <div key={section.title} className="bg-card rounded-2xl border border-border overflow-hidden">
+            <div key={section.title} className="bg-card rounded-xl border border-border overflow-hidden">
               <div className="px-6 py-5 border-b border-border">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-secondary">
@@ -122,7 +122,7 @@ export default function SettingsPage() {
           {/* Additional Cards - Ocultas por ahora, NO eliminar */}
           {false && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button className="bg-card rounded-2xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
+              <button className="bg-card rounded-xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
                 <div className="p-2.5 rounded-xl bg-secondary w-fit mb-4 group-hover:bg-primary/10 transition-colors">
                   <Users className="w-5 h-5 text-primary" strokeWidth={1.5} />
                 </div>
@@ -130,7 +130,7 @@ export default function SettingsPage() {
                 <p className="text-sm text-muted-foreground">Gestiona usuarios y permisos</p>
               </button>
 
-              <button className="bg-card rounded-2xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
+              <button className="bg-card rounded-xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
                 <div className="p-2.5 rounded-xl bg-secondary w-fit mb-4 group-hover:bg-primary/10 transition-colors">
                   <Shield className="w-5 h-5 text-primary" strokeWidth={1.5} />
                 </div>
@@ -138,7 +138,7 @@ export default function SettingsPage() {
                 <p className="text-sm text-muted-foreground">Autenticación y privacidad</p>
               </button>
 
-              <button className="bg-card rounded-2xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
+              <button className="bg-card rounded-xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
                 <div className="p-2.5 rounded-xl bg-secondary w-fit mb-4 group-hover:bg-primary/10 transition-colors">
                   <Globe className="w-5 h-5 text-primary" strokeWidth={1.5} />
                 </div>
@@ -146,7 +146,7 @@ export default function SettingsPage() {
                 <p className="text-sm text-muted-foreground">Configura tu dominio personalizado</p>
               </button>
 
-              <button className="bg-card rounded-2xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
+              <button className="bg-card rounded-xl p-6 border border-border text-left hover:border-primary/30 transition-colors group">
                 <div className="p-2.5 rounded-xl bg-secondary w-fit mb-4 group-hover:bg-primary/10 transition-colors">
                   <CreditCard className="w-5 h-5 text-primary" strokeWidth={1.5} />
                 </div>

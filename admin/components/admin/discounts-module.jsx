@@ -25,6 +25,7 @@ const typeConfig = {
 
 function CreateDiscountModal({ open, onClose, onCreate }) {
   const [discountType, setDiscountType] = useState("percentage")
+  const [productDiscountMode, setProductDiscountMode] = useState("fixed")
   const [form, setForm] = useState({
     code: "",
     value: "",
@@ -34,6 +35,7 @@ function CreateDiscountModal({ open, onClose, onCreate }) {
     validUntil: "",
     applyTo: "Todos los productos",
   })
+  const isProductDiscount = discountType === "product"
 
   if (!open) return null
 
@@ -50,10 +52,12 @@ function CreateDiscountModal({ open, onClose, onCreate }) {
   function handleSubmit(event) {
     event.preventDefault()
 
+    const resolvedType = discountType === "product" ? `product-${productDiscountMode}` : discountType
+
     onCreate({
       id: Date.now(),
       code: form.code || `PROMO${Math.floor(1000 + Math.random() * 9000)}`,
-      type: discountType,
+      type: resolvedType,
       value: Number(form.value || 0),
       used: 0,
       limit: Number(form.limit || 100),
@@ -71,14 +75,15 @@ function CreateDiscountModal({ open, onClose, onCreate }) {
       applyTo: "Todos los productos",
     })
     setDiscountType("percentage")
+    setProductDiscountMode("fixed")
   }
 
   return (
     <>
       <div className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-sm" onClick={onClose} />
-      <div className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-full max-w-[540px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-border bg-card shadow-2xl">
+      <div className="fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-full max-w-[540px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-card shadow-2xl">
         <div className="sticky top-0 flex items-center justify-between rounded-t-2xl border-b border-border bg-card px-6 py-4">
-          <h2 className="font-serif text-xl font-semibold text-foreground">Crear Descuento</h2>
+          <h2 className="text-base font-semibold text-foreground">Crear Descuento</h2>
           <button type="button" onClick={onClose} className="rounded-lg p-2 transition-colors hover:bg-muted">
             <X className="h-5 w-5 text-muted-foreground" />
           </button>
@@ -128,65 +133,127 @@ function CreateDiscountModal({ open, onClose, onCreate }) {
             </div>
           </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-foreground">Valor</label>
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
-                {discountType === "percentage" ? "%" : "EUR"}
-              </span>
-              <input
-                type="number"
-                value={form.value}
-                onChange={(event) => updateField("value", event.target.value)}
-                placeholder="25"
-                className="w-full rounded-lg border border-input bg-background py-3 pl-12 pr-4 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-          </div>
+          {isProductDiscount ? (
+            <>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-foreground">Numero de Productos</label>
+                <input
+                  type="number"
+                  min="1"
+                  value={form.limit}
+                  onChange={(event) => updateField("limit", event.target.value)}
+                  placeholder="1"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                />
+              </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-foreground">Limite Total</label>
-              <input
-                type="number"
-                value={form.limit}
-                onChange={(event) => updateField("limit", event.target.value)}
-                placeholder="100"
-                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-            <div>
-              <label className="mb-2 block text-sm font-medium text-foreground">Por Cliente</label>
-              <input
-                type="number"
-                value={form.perCustomer}
-                onChange={(event) => updateField("perCustomer", event.target.value)}
-                placeholder="1"
-                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-          </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-foreground">Tipo de Descuento del Producto</label>
+                <div className="grid grid-cols-2 gap-3">
+                  {[
+                    { key: "fixed", label: "Valor fijo" },
+                    { key: "percentage", label: "Porcentaje" },
+                  ].map((option) => (
+                    <button
+                      key={option.key}
+                      type="button"
+                      onClick={() => setProductDiscountMode(option.key)}
+                      className={cn(
+                        "rounded-xl border-2 p-3 text-sm font-medium transition-all",
+                        productDiscountMode === option.key
+                          ? "border-primary bg-secondary text-primary"
+                          : "border-border text-foreground hover:border-primary/30"
+                      )}
+                    >
+                      {option.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="mb-2 block text-sm font-medium text-foreground">Valido Desde</label>
-              <input
-                type="date"
-                value={form.validFrom}
-                onChange={(event) => updateField("validFrom", event.target.value)}
-                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-            <div>
-              <label className="mb-2 block text-sm font-medium text-foreground">Valido Hasta</label>
-              <input
-                type="date"
-                value={form.validUntil}
-                onChange={(event) => updateField("validUntil", event.target.value)}
-                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-              />
-            </div>
-          </div>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-foreground">Valor del Descuento</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    {productDiscountMode === "percentage" ? "%" : "EUR"}
+                  </span>
+                  <input
+                    type="number"
+                    value={form.value}
+                    onChange={(event) => updateField("value", event.target.value)}
+                    placeholder="25"
+                    className="w-full rounded-lg border border-input bg-background py-3 pl-12 pr-4 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label className="mb-2 block text-sm font-medium text-foreground">Valor</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">
+                    {discountType === "percentage" ? "%" : "EUR"}
+                  </span>
+                  <input
+                    type="number"
+                    value={form.value}
+                    onChange={(event) => updateField("value", event.target.value)}
+                    placeholder="25"
+                    className="w-full rounded-lg border border-input bg-background py-3 pl-12 pr-4 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-foreground">Limite Total</label>
+                  <input
+                    type="number"
+                    value={form.limit}
+                    onChange={(event) => updateField("limit", event.target.value)}
+                    placeholder="100"
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-foreground">Por Cliente</label>
+                  <input
+                    type="number"
+                    value={form.perCustomer}
+                    onChange={(event) => updateField("perCustomer", event.target.value)}
+                    placeholder="1"
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {!isProductDiscount && (
+            <>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-foreground">Valido Desde</label>
+                  <input
+                    type="date"
+                    value={form.validFrom}
+                    onChange={(event) => updateField("validFrom", event.target.value)}
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+                <div>
+                  <label className="mb-2 block text-sm font-medium text-foreground">Valido Hasta</label>
+                  <input
+                    type="date"
+                    value={form.validUntil}
+                    onChange={(event) => updateField("validUntil", event.target.value)}
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+              </div>
+            </>
+          )}
 
           <div>
             <label className="mb-2 block text-sm font-medium text-foreground">Aplicar a</label>
@@ -241,7 +308,7 @@ export function DiscountsModule() {
     <div>
       <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-foreground">Descuentos y Promociones</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-foreground">Descuentos y Promociones</h1>
           <p className="mt-1 text-muted-foreground">Gestiona tus codigos de descuento</p>
         </div>
         <button
@@ -256,11 +323,12 @@ export function DiscountsModule() {
 
       <div className="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {discounts.map((discount) => {
-          const config = typeConfig[discount.type]
+          const baseType = discount.type.startsWith("product") ? "product" : discount.type
+          const config = typeConfig[baseType]
           const usagePercentage = Math.min((discount.used / discount.limit) * 100, 100)
 
           return (
-            <div key={discount.id} className="rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <div key={discount.id} className="rounded-xl border border-border bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
               <div className="mb-4 flex items-start justify-between">
                 <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", config.color)}>
                   <config.icon className="h-3 w-3" />
@@ -285,8 +353,16 @@ export function DiscountsModule() {
               </div>
 
               <h3 className="mb-1 font-mono text-lg font-bold tracking-wide text-foreground">{discount.code}</h3>
-              <p className="mb-1 text-2xl font-semibold text-primary">
-                {discount.type === "percentage" ? `${discount.value}% OFF` : `EUR ${discount.value} OFF`}
+              <p className="mb-1 text-xl font-semibold text-primary">
+                {discount.type === "percentage"
+                  ? `${discount.value}% OFF`
+                  : discount.type === "product-percentage"
+                    ? `${discount.limit} producto${discount.limit === 1 ? "" : "s"} - ${discount.value}% OFF`
+                    : discount.type === "product-fixed"
+                      ? `${discount.limit} producto${discount.limit === 1 ? "" : "s"} - EUR ${discount.value} OFF`
+                  : discount.type === "product"
+                    ? `${discount.limit} producto${discount.limit === 1 ? "" : "s"}`
+                    : `EUR ${discount.value} OFF`}
               </p>
               <p className="mb-4 text-xs text-muted-foreground">
                 {discount.status === "active" ? "Activo y aplicando beneficios" : "Pausado temporalmente"}
@@ -315,7 +391,7 @@ export function DiscountsModule() {
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border">
+      <div className="overflow-hidden rounded-xl border border-border">
         <button
           type="button"
           onClick={() => setShowExpired(!showExpired)}
@@ -328,10 +404,11 @@ export function DiscountsModule() {
         {showExpired && (
           <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {expiredDiscounts.map((discount) => {
-              const config = typeConfig[discount.type]
+              const baseType = discount.type.startsWith("product") ? "product" : discount.type
+              const config = typeConfig[baseType]
 
               return (
-                <div key={discount.id} className="rounded-2xl border border-border bg-card p-5 opacity-60">
+                <div key={discount.id} className="rounded-xl border border-border bg-card p-5 opacity-60">
                   <div className="mb-4 flex items-start justify-between">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                       <config.icon className="h-3 w-3" />
