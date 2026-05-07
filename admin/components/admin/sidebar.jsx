@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { cn } from "@/lib/utils"
 import {
   Grid3X3,
+  FolderTree,
   ShoppingBag,
   Users,
   Tag,
@@ -20,6 +21,7 @@ import { useAuth } from "@/hooks/use-auth"
 
 const menuItems = [
   { name: "Productos", href: "/", icon: Grid3X3 },
+  { name: "Categorias", href: "/categories", icon: FolderTree },
   { name: "Pedidos", href: "/orders", icon: ShoppingBag },
   { name: "Clientes", href: "/customers", icon: Users },
   { name: "Descuentos", href: "/discounts", icon: Tag },

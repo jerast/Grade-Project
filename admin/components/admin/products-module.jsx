@@ -4,6 +4,16 @@ import { useEffect, useMemo, useState } from "react"
 import { Search, Grid3X3, List, Plus, Edit2, Copy, Trash2, X, Upload, ChevronDown } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 const initialProducts = [
   { id: 1, name: "Vestido Floral Midi", category: "Vestidos", price: 89.99, originalPrice: 119.99, stock: 45, status: "active", discount: 25 },
@@ -286,6 +296,7 @@ export function ProductsModule() {
   const [selectedCategory, setSelectedCategory] = useState("Todas las categorias")
   const [search, setSearch] = useState("")
   const [editingProduct, setEditingProduct] = useState(null)
+  const [productToDelete, setProductToDelete] = useState(null)
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -324,8 +335,11 @@ export function ProductsModule() {
     toast.success(`Se duplico ${product.name}`)
   }
 
-  function handleDelete(productId) {
-    setProducts((current) => current.filter((product) => product.id !== productId))
+  function confirmDeleteProduct() {
+    if (!productToDelete) return
+
+    setProducts((current) => current.filter((product) => product.id !== productToDelete.id))
+    setProductToDelete(null)
     toast.success("Producto eliminado del listado")
   }
 
@@ -432,21 +446,21 @@ export function ProductsModule() {
         </div>
       </div>
 
-      <div className={cn(viewMode === "grid" ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "space-y-4")}>
+      <div className={cn(viewMode === "grid" ? "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" : "space-y-3")}>
         {filteredProducts.map((product) => (
           <div
             key={product.id}
             className={cn(
-              "group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/20 hover:shadow-sm",
+              "group overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/20 hover:shadow-sm",
               viewMode === "list" && "flex flex-col sm:flex-row"
             )}
           >
-            <div className={cn("relative bg-muted", viewMode === "grid" ? "aspect-square" : "sm:w-56 sm:shrink-0")}>
-              <div className="absolute inset-0 flex items-center justify-center text-4xl font-light text-primary/15">
+            <div className={cn("relative bg-muted", viewMode === "grid" ? "aspect-[4/3]" : "sm:w-48 sm:shrink-0")}>
+              <div className="absolute inset-0 flex items-center justify-center text-3xl font-light text-primary/15">
                 {product.name.charAt(0)}
               </div>
               {product.discount && (
-                <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-primary px-2 py-1 text-[11px] font-semibold text-primary-foreground">
                   -{product.discount}%
                 </span>
               )}
@@ -457,23 +471,23 @@ export function ProductsModule() {
                 <button type="button" onClick={() => handleDuplicate(product)} className="rounded-lg bg-card p-2 shadow-md transition-colors hover:bg-muted">
                   <Copy className="h-4 w-4 text-foreground" />
                 </button>
-                <button type="button" onClick={() => handleDelete(product.id)} className="rounded-lg bg-card p-2 shadow-md transition-colors hover:bg-destructive hover:text-primary-foreground">
+                <button type="button" onClick={() => setProductToDelete(product)} className="rounded-lg bg-card p-2 shadow-md transition-colors hover:bg-destructive hover:text-primary-foreground">
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
             </div>
-            <div className="flex-1 p-4">
-              <span className="mb-2 inline-block rounded-full border border-primary/30 px-2 py-0.5 text-xs font-medium text-primary">
+            <div className="flex-1 p-3.5">
+              <span className="mb-2 inline-block rounded-full border border-primary/30 px-2 py-0.5 text-[11px] font-medium text-primary">
                 {product.category}
               </span>
-              <h3 className="font-medium text-foreground">{product.name}</h3>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="text-lg font-semibold text-foreground">EUR {product.price.toFixed(2)}</span>
+              <h3 className="line-clamp-2 text-sm font-medium leading-5 text-foreground">{product.name}</h3>
+              <div className="mt-1.5 flex items-center gap-2">
+                <span className="text-base font-semibold text-foreground">EUR {product.price.toFixed(2)}</span>
                 {product.originalPrice && (
-                  <span className="text-sm text-muted-foreground line-through">EUR {product.originalPrice.toFixed(2)}</span>
+                  <span className="text-xs text-muted-foreground line-through">EUR {product.originalPrice.toFixed(2)}</span>
                 )}
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+              <div className="mt-3 flex items-center justify-between border-t border-border pt-2.5">
                 <div className="flex items-center gap-1.5">
                   <span
                     className={cn(
@@ -483,9 +497,9 @@ export function ProductsModule() {
                       product.status === "out" && "bg-[--status-cancelled-text]"
                     )}
                   />
-                  <span className="text-xs text-muted-foreground">{statusConfig[product.status].label}</span>
+                  <span className="text-[11px] text-muted-foreground">{statusConfig[product.status].label}</span>
                 </div>
-                <span className="text-xs tabular-nums text-muted-foreground">{product.stock} uds</span>
+                <span className="text-[11px] tabular-nums text-muted-foreground">{product.stock} uds</span>
               </div>
             </div>
           </div>
@@ -507,6 +521,28 @@ export function ProductsModule() {
         onSave={handleSaveProduct}
         editingProduct={editingProduct}
       />
+
+      <AlertDialog open={Boolean(productToDelete)} onOpenChange={(open) => !open && setProductToDelete(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Estas seguro de eliminar el producto?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {productToDelete
+                ? `Se eliminara "${productToDelete.name}" del listado actual.`
+                : "Esta accion eliminara el producto seleccionado."}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmDeleteProduct}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Eliminar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
